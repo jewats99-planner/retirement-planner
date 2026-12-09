@@ -96,6 +96,8 @@
         ssAnnual:u.num($('i_ss')?.value),
         ssClaimAge:u.num($('i_ssClaimAge')?.value)||67,
         pensionAnnual:u.num($('i_pension')?.value),
+        otherIncomeAnnual:u.num($('i_otherIncome')?.value),
+        spendIncludesHealth:$('i_spendIncludesHealth').checked,
         flexPct:u.num($('i_flex')?.value),
         taxFedPct:u.num($('i_taxFed')?.value),
         taxStatePct:u.num($('i_taxState')?.value),

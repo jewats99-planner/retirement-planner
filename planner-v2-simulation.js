@@ -97,10 +97,11 @@
 
               const ssIncome = socialSecurityAtAge(ageNow);
               const pensionIncome = i.pensionAnnual * Math.pow(1.02, t);
-              const guaranteedIncome = ssIncome + pensionIncome;
+              const otherIncome = (i.otherIncomeAnnual || 0) * Math.pow(1.02, t);
+              const guaranteedIncome = ssIncome + pensionIncome + otherIncome;
 
               let portfolioNeed =
-                i.spendAnnual * Math.pow(1 + inflation, t) + healthcare - guaranteedIncome;
+                i.spendAnnual * Math.pow(1 + inflation, t) + (i.spendIncludesHealth ? 0 : healthcare) - guaranteedIncome;
 
               if (portfolioNeed < 0) portfolioNeed = 0;
               if (taxRate > 0) portfolioNeed /= (1 - taxRate);
@@ -146,10 +147,11 @@
 
           const ssAtRet = socialSecurityAtAge(retire);
           const pensionAtRet = i.pensionAnnual * Math.pow(1.02, accYears);
-          const incomeAtRet = ssAtRet + pensionAtRet;
+          const otherAtRet = (i.otherIncomeAnnual || 0) * Math.pow(1.02, accYears);
+          const incomeAtRet = ssAtRet + pensionAtRet + otherAtRet;
 
           const spendingAtRet = i.spendAnnual * Math.pow(1 + inflation, accYears);
-          const firstPortfolioNeed = Math.max(0, spendingAtRet + healthAtRet - incomeAtRet);
+          const firstPortfolioNeed = Math.max(0, spendingAtRet + (i.spendIncludesHealth ? 0 : healthAtRet) - incomeAtRet);
           const initialWithdrawalPct = portAtRet > 0
             ? (firstPortfolioNeed / portAtRet) * 100
             : 0;

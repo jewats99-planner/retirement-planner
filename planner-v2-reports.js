@@ -1,7 +1,7 @@
 (function(){
   const App=window.App;if(!App)return;const u=App.utils;
 
-  function loadJsPDF(done){if(window.jspdf&&window.jspdf.jsPDF){done();return;}const existing=document.querySelector('script[data-planner-jspdf]');if(existing){existing.addEventListener('load',done,{once:true});return;}const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.dataset.plannerJspdf='1';s.onload=done;s.onerror=()=>alert('The PDF library could not be loaded. Check your internet connection and try again.');document.head.appendChild(s);}
+  function loadJsPDF(done){if(window.jspdf&&window.jspdf.jsPDF){done();return;}const existing=document.querySelector('script[data-planner-jspdf]');if(existing){existing.addEventListener('load',done,{once:true});return;}const s=document.createElement('script');s.src='jspdf-4.2.1.min.js';s.dataset.plannerJspdf='1';s.onload=done;s.onerror=()=>alert('The PDF library could not be loaded. Check your internet connection and try again.');document.head.appendChild(s);}
 
   function stressText(i){const parts=[];if(i.stressSOR===1)parts.push('Mild bad-first-10-years stress');if(i.stressSOR===2)parts.push('Severe bad-first-10-years stress');if(i.stressInf===1)parts.push('4% inflation stress');if(i.stressInf===2)parts.push('6% inflation stress');if(i.stressLowRet===1)parts.push('Low-return decade: -2 percentage points');if(i.stressLowRet===2)parts.push('Low-return decade: -4 percentage points');if(i.stressIncomeShock===1)parts.push('Social Security reduced 10%');if(i.stressIncomeShock===2)parts.push('Social Security reduced 20%');if(i.stressHealthSpike===1)parts.push('Healthcare +50% from age 80');if(i.stressHealthSpike===2)parts.push('Healthcare +75% from age 75');if(i.stressLongLife===1)parts.push('Longevity +5 years');if(i.stressLongLife===2)parts.push('Longevity +10 years');return parts.length?parts.join('; '):'None';}
 
@@ -10,6 +10,8 @@
     {key:'bal',label:'Current balance',value:u.currency(i.bal)},{key:'saveMonthly',label:'Monthly savings',value:u.currency(i.saveMonthly)},
     {key:'spendAnnual',label:'Annual retirement spending',value:u.currency(i.spendAnnual)},{key:'ssAnnual',label:'Social Security estimate (today\'s dollars)',value:u.currency(i.ssAnnual)+'/yr'},
     {key:'ssClaimAge',label:'Social Security claiming age',value:i.ssClaimAge||67},{key:'pensionAnnual',label:'Pension / guaranteed income',value:u.currency(i.pensionAnnual)},
+    {key:'otherIncomeAnnual',label:'Other recurring income',value:u.currency(i.otherIncomeAnnual)},
+    {key:'spendIncludesHealth',label:'Spending includes healthcare',value:i.spendIncludesHealth?'Yes':'No'},
     {key:'flexPct',label:'Spending flexibility',value:i.flexPct+'%'},{key:'acctType',label:'Account type',value:i.acctType},{key:'taxFedPct',label:'Federal tax',value:i.taxFedPct+'%'},{key:'taxStatePct',label:'State tax',value:i.taxStatePct+'%'},
     {key:'expReturnPct',label:'Expected return',value:i.expReturnPct+'%'},{key:'volPct',label:'Volatility',value:i.volPct+'%'},{key:'genInflPct',label:'General inflation',value:i.genInflPct+'%'},
     {key:'healthScope',label:'Healthcare basis',value:i.healthScope==='individual'?'Individual':'Household'},{key:'healthPre',label:'Healthcare before 65',value:u.currency(i.healthPre)+'/yr'},
