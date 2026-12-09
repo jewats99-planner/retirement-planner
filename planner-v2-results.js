@@ -63,7 +63,7 @@
       const rows=[
         ['expReturnPct','Return',i.expReturnPct+'%'],['volPct','Volatility',i.volPct+'%'],['genInflPct','General inflation',i.genInflPct+'%'],
         ['healthScope','Healthcare cost basis',scope],['healthPre','Healthcare before 65',u.currency(i.healthPre)+'/yr'],['healthPost','Healthcare age 65+',u.currency(i.healthPost)+'/yr'],['healthInfPct','Healthcare inflation',i.healthInfPct+'%'],['stressHealthSpike','Healthcare stress test',shock],
-        ['spendAnnual','Annual spending',u.currency(i.spendAnnual)],['ssAnnual','Social Security estimate (today\'s $)',u.currency(i.ssAnnual)+'/yr'],['ssClaimAge','Social Security claiming age',i.ssClaimAge||67],['pensionAnnual','Pension / guaranteed income',u.currency(i.pensionAnnual)],['retire','Retirement age',i.retire],['saveMonthly','Monthly savings',u.currency(i.saveMonthly)+'/mo'],['simsCount','Simulations',s.runs.toLocaleString()]
+        ['spendAnnual','Annual spending',u.currency(i.spendAnnual)],['ssAnnual','Social Security estimate (today\'s $)',u.currency(i.ssAnnual)+'/yr'],['ssClaimAge','Social Security claiming age',i.ssClaimAge||67],['pensionAnnual','Pension / guaranteed income',u.currency(i.pensionAnnual)],['otherIncomeAnnual','Other recurring income',u.currency(i.otherIncomeAnnual)],['spendIncludesHealth','Spending includes healthcare',i.spendIncludesHealth?'Yes':'No'],['retire','Retirement age',i.retire],['saveMonthly','Monthly savings',u.currency(i.saveMonthly)+'/mo'],['simsCount','Simulations',s.runs.toLocaleString()]
       ];
       el.innerHTML=rows.map(r=>{
         const rec=recMap[r[0]];
