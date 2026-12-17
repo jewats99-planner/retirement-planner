@@ -73,8 +73,6 @@ th,td{border-bottom-color:var(--border)}
   border-left: 3px solid var(--gold);
 }
 
-#aboutButton { border:0; padding:0; margin-left:.5rem; vertical-align:middle; cursor:pointer; font-family:system-ui }
-#aboutButton::after { content:none }
 #aboutText { margin-top:.5rem }
 .input-row label:first-child { grid-column:2 }
 .input-row small { grid-column:2 / -1; font-weight:normal }
@@ -115,3 +113,44 @@ th,td{border-bottom-color:var(--border)}
   #compareRows > div:not(:first-child) span:nth-child(4) { grid-column:1 / -1; color:var(--accent); font-weight:650 }
   #compareRows span:nth-child(4)::before { content:"Change " }
 }
+
+#comparison {
+  border:1px solid var(--accent);
+  border-left:4px solid var(--gold);
+  background:linear-gradient(120deg,#fdfaf3,#edf3ee);
+  padding:clamp(.7rem,2vw,1.2rem);
+}
+#comparison h3 { font-size:1.35rem; color:var(--accent) }
+#comparison label { display:block; margin:.8rem 0 .2rem; font-size:.85rem; font-weight:700 }
+#compareMode {
+  max-width:100%; padding:.5rem; border:1px solid var(--accent);
+  border-radius:8px; background:white; color:var(--navy); font-weight:650;
+}
+#compareStatus { margin:.75rem 0; padding:.65rem .8rem; background:white; border-radius:9px }
+#baselineTitle,#runPair { color:var(--accent); font-weight:750 }
+#comparison #temporary { border-top:1px solid #bfd4c8; padding:.65rem 0; color:var(--navy) }
+#temporary strong { color:var(--warn) }
+#comparison #sampling { margin-top:.7rem }
+@media(max-width:400px) {
+  #compareMode { width:100%; font-size:.89rem }
+  #compareStatus { padding:.55rem }
+}
+
+#plannerIntro { padding:.45rem .85rem; margin-bottom:.55rem }
+.introHeadings { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.35rem clamp(.8rem,2vw,1.8rem) }
+.introHeadings h2 { display:flex; align-items:center; gap:.45rem; margin:0; line-height:1.25 }
+#plannerIntro h2 { font-size:clamp(1rem,2vw,1.1rem)!important; font-weight:700!important }
+#plannerIntro .tip { flex:none; border:0; padding:0; margin:0; cursor:pointer; font-family:system-ui }
+#plannerIntro .tip::after { content:none }
+#privacyText,#transferStatus { margin:.45rem 0 0 }
+#comparePrompt {
+  margin:0 0 .65rem; padding:.65rem .9rem; background:var(--sage);
+  border:1px solid #bfd4c8; border-left:4px solid var(--gold);
+  border-radius:var(--radius); font-size:.88rem; line-height:1.45;
+}
+#comparePrompt:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem 1rem }
+#comparePrompt > div { flex:1 1 27rem }
+#promptTitle { color:var(--accent); font-size:1rem }
+#promptText { margin:.15rem 0 0 }
+#viewComparison { background:var(--accent); color:white; border-color:var(--accent) }
+#viewComparison:hover { background:var(--navy) }

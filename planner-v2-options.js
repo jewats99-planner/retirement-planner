@@ -2,12 +2,23 @@ window.addEventListener('DOMContentLoaded', () => {
   const fields = [...document.querySelectorAll('.input-row input, .input-row select, #runSimCount')];
   const key = 'retirement-planner.v2.inputs';
   const ready = $('simStatus').textContent;
-  let pending, latest, baseline;
+  let pending, latest, previous, original, lastSuccessful;
 
-  $('aboutButton').onclick = () => {
-    const content = $('aboutText');
-    content.hidden = !content.hidden;
-    $('aboutButton').setAttribute('aria-expanded', String(!content.hidden));
+  for (const button of document.querySelectorAll('.introHeadings button')) {
+    button.onclick = () => {
+      const content = $(button.getAttribute('aria-controls'));
+      content.hidden = !content.hidden;
+      button.setAttribute('aria-expanded', String(!content.hidden));
+    };
+  }
+
+  $('viewComparison').onclick = () => {
+    App.sections.open('row-dash');
+    const target = $('comparison');
+    const header = document.querySelector('header');
+    const offset = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+    target.focus({preventScroll: true});
+    window.scrollBy(0, target.getBoundingClientRect().top - offset - 12);
   };
 
   for (const field of fields) {
@@ -67,7 +78,11 @@ window.addEventListener('DOMContentLoaded', () => {
   $('runBtn').addEventListener('click', () => { pending = read(); }, true);
   App.options = {
     completed(result) {
-      latest = {values: pending, result};
+      // Reset clears the dashboard but keeps the last successful reference.
+      previous = lastSuccessful;
+      latest = {values: pending, result, number: (previous?.number ?? 0) + 1};
+      if (!previous) original = latest;
+      lastSuccessful = latest;
       checkResults();
       compare();
     }
@@ -78,6 +93,7 @@ window.addEventListener('DOMContentLoaded', () => {
     App.sim.stopWorker();
     App.sim.resetUi(ready);
     pending = latest = App.state.simResults = null;
+    $('comparePrompt').hidden = true;
     apply(read(true));
     App.charts.destroy();
     document.querySelector('#yearTable tbody').replaceChildren();
@@ -122,14 +138,15 @@ window.addEventListener('DOMContentLoaded', () => {
     $(action + 'Inputs').onclick = () => storage(action);
   }
 
+  $('compareMode').onchange = compare;
   $('saveBase').onclick = () => {
-    if (baseline && !confirm('Replace your baseline with the last completed run?')) return;
-    baseline = latest;
+    if (original && !confirm('Replace your baseline with the last completed run?')) return;
+    original = latest;
     compare();
   };
   $('clearBase').onclick = () => {
     if (!confirm('Clear the comparison baseline?')) return;
-    baseline = null;
+    original = null;
     compare();
   };
 
@@ -150,18 +167,54 @@ window.addEventListener('DOMContentLoaded', () => {
     return value || 'Blank';
   }
 
+  function showPrompt(fixed, baseline, paired) {
+    let title, text;
+    if (!baseline) {
+      title = 'Your original baseline is cleared.';
+      text = 'Save the current run as a baseline or switch to Compare to Previous Run.';
+    } else if (paired) {
+      title = 'Your side-by-side comparison is ready.';
+      text = 'See how Run ' + latest.number + ' compares with ' +
+        (fixed ? 'your saved baseline' : 'the previous run') + ' (Run ' + baseline.number + ').';
+    } else if (latest.number === 1) {
+      title = 'Want to see how changes affect your retirement?';
+      text = 'Your baseline has been established. Change one or more retirement assumptions and run the simulation again to compare your results side by side.';
+    } else {
+      title = 'Run ' + latest.number + ' is your saved baseline.';
+      text = 'Change an assumption and run again to compare with this baseline.';
+    }
+    $('promptTitle').textContent = title;
+    $('promptText').textContent = text;
+    $('comparePrompt').hidden = false;
+  }
+
   function compare() {
     const rows = $('compareRows');
     rows.replaceChildren();
-    $('clearBase').hidden = !baseline;
-    $('saveBase').textContent = baseline ? 'Replace Baseline' : 'Save as Baseline';
-    $('saveBase').disabled = baseline === latest;
-    $('compareStatus').textContent = !baseline
-      ? 'Save the last completed run in this tab until you reload or close it.'
-      : baseline === latest
-        ? 'Baseline saved. Change inputs and run again to compare.'
-        : 'Revised shows the last completed run. Monte Carlo sampling varies from run to run, even with identical inputs. Differences may reflect chance. Rates change in percentage points (pp).';
-    if (!baseline || baseline === latest) return;
+    const fixed = $('compareMode').value === 'original';
+    const baseline = fixed ? original : previous || latest;
+    const paired = baseline && baseline !== latest;
+    showPrompt(fixed, baseline, paired);
+    $('fixedActions').hidden = !fixed;
+    $('clearBase').hidden = !original;
+    $('saveBase').textContent = original ? 'Replace Baseline' : 'Save as Baseline';
+    $('saveBase').disabled = original === latest;
+    $('sampling').hidden = !paired;
+    $('runPair').textContent = baseline
+      ? 'Baseline: Run ' + baseline.number + ' · Current: Run ' + latest.number
+      : 'Current: Run ' + latest.number;
+    if (!fixed) {
+      $('baselineTitle').textContent = 'Your baseline is established.';
+      $('baselineHelp').textContent = (paired ? '' : 'Change one or more assumptions and run the simulation again to see how your retirement estimates change. ') +
+        'Each new simulation is compared with your previous simulation.';
+    } else if (original) {
+      $('baselineTitle').textContent = 'Your original baseline is retained.';
+      $('baselineHelp').textContent = 'Each new simulation will be compared with your saved baseline until you replace or clear it.';
+    } else {
+      $('baselineTitle').textContent = 'Your original baseline is cleared.';
+      $('baselineHelp').textContent = 'Save the current completed run as a baseline to resume comparisons.';
+    }
+    if (!paired) return;
 
     function row(...cells) {
       const line = document.createElement('div');
@@ -172,7 +225,7 @@ window.addEventListener('DOMContentLoaded', () => {
       }
       rows.append(line);
     }
-    row('Measure', 'Baseline', 'Revised', 'Change');
+    row('Measure', 'Baseline', 'Current', 'Change');
     for (const [id, get, digits] of metrics) {
       const age = id === 'dashFail';
       const format = v => age ? (v ?? 'None') : digits ? App.utils.pct(v, digits) : App.utils.currency(v);
