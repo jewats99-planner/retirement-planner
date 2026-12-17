@@ -18,6 +18,13 @@
     t.setAttribute('aria-expanded',String(open));
   }
 
+  function applicable(){
+    return [...document.querySelectorAll('.section-toggle')].filter(t=>t.getClientRects().length);
+  }
+  function syncToggle(){
+    $('compactToggle').textContent=applicable().every(t=>t.getAttribute('aria-expanded')==='true')?'Collapse All':'Expand All';
+  }
+
   App.sections={
     init(){
       document.querySelectorAll('.section-toggle').forEach(t=>{
@@ -25,18 +32,22 @@
         t.addEventListener('click',()=>{
           const r=$(t.dataset.target);
           if(r)setSection(t,r.style.display==='none');
+          syncToggle();
         });
       });
-      const c=$('compactToggle');
-      if(c)c.addEventListener('click',()=>{
-        const on=!document.body.classList.contains('compact');
-        document.body.classList.toggle('compact',on);
-        c.textContent=on?'Compact Mode: ON':'Compact Mode: OFF';
+      syncToggle();
+      $('compactToggle').addEventListener('click',()=>{
+        const toggles=applicable();
+        const open=toggles.some(t=>t.getAttribute('aria-expanded')==='false');
+        toggles.forEach(t=>setSection(t,open));
+        syncToggle();
       });
     },
+    syncToggle,
     open(id){
       const t=document.querySelector('.section-toggle[data-target="'+id+'"]');
       if(t)setSection(t,true);
+      syncToggle();
     }
   };
 

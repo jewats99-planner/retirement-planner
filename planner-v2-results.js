@@ -46,6 +46,7 @@
       }
       this.guidance(s);
       this.assumptions(s);
+      App.options.completed(s);
     },
     guidance(s){
       const el=$('guidanceText');if(!el)return;

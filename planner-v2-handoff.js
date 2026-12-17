@@ -26,6 +26,7 @@
     document.getElementById('i_spendIncludesHealth').checked = healthcareIncluded;
     const status = document.getElementById('transferStatus');
     status.hidden = false;
+    status.dispatchEvent(new Event('change', {bubbles: true}));
     status.textContent = 'Your monthly spending and income were transferred as annual amounts. Review and edit them under Savings, Spending & Income. Review the healthcare setting and Social Security claiming age before running a scenario.';
     window.removeEventListener('message', receive);
     source.postMessage({type: 'bql-retirement-accepted'}, libraryOrigin);
