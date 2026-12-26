@@ -10,7 +10,7 @@ This tool is provided for educational purposes only. It does not offer financial
 
 Copyright © 2026 Jon Watson.
 
-Personal use of the hosted calculator is free. You may freely share links to the official hosted calculator. The original Retirement Planner software is proprietary. Public availability does not grant a general right to reuse its source, host another copy or sell it. See the [planner terms](LICENSE.txt) for permissions and exceptions. For commercial licensing or integrations, contact jewats99@gmail.com.
+Personal use and internal organizational evaluation of the hosted calculator are free. You may freely share links to the official hosted calculator. The original Retirement Planner software is proprietary. Public availability does not grant a general right to reuse its source, host another copy or sell it. See the [planner terms](LICENSE.txt) for permissions and exceptions. For commercial licensing or integrations, contact contact@bqlibrary.org.
 
 ## Third-party software
 
