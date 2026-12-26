@@ -1,11 +1,5 @@
-Retirement Planner — proprietary software notice
+© 2026 Jonathan Watson — BQLibrary.org. All rights reserved in original BQLibrary materials. This resource is provided free of charge for personal and internal organizational evaluation. Sharing a link to BQLibrary is encouraged. Commercial reproduction, redistribution, integration, rebranding or adaptation of copyrighted BQLibrary materials requires prior written permission, except as otherwise permitted by law or applicable third-party licenses. For commercial licensing and partnership inquiries, contact contact@bqlibrary.org.
 
-Copyright © 2026 Jon Watson. All rights reserved in the original copyrightable portions of the planner.
+You may save, print and share your own results and reports for personal or internal planning, including discussions with your advisers. This permission includes the browser copies necessary to use the hosted resource. This notice does not claim ownership of user inputs or results, mathematical methods, ideas, public facts, or third-party materials. Third-party components remain subject to their own licenses. This notice does not withdraw rights granted by earlier valid licenses or applicable platform terms. Educational use does not constitute individualized professional advice or guarantee outcomes.
 
-You may freely share links to the official hosted calculator. You may use the official hosted calculator free of charge for personal, noncommercial educational purposes. This permission includes the browser copies necessary to use it and permission to save, print and share your own results and reports for personal planning, including discussions with your advisers.
-
-Except as permitted above, by applicable law, by applicable platform terms or by a separate valid license, no permission is granted to copy, modify, redistribute, sublicense, sell, embed, rehost or commercially exploit the planner software or its original protected content. Contact jewats99@gmail.com for commercial, organizational, redistribution or integration rights.
-
-This notice does not claim ownership of your financial information, mathematical methods, ideas, public facts or third-party materials. Third-party components remain subject to their own licenses. See notices/chart-LICENSE.md and notices/jspdf-LICENSE.txt and the notices in the distributed libraries. This notice does not withdraw rights granted under earlier valid licenses.
-
-The calculator is an educational tool. It does not provide financial, investment, tax, legal or medical advice or guarantee future outcomes.
+Retirement Planner third-party software: notices/chart-LICENSE.md and notices/jspdf-LICENSE.txt.
